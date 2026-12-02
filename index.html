@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Дмитрий Шпарга разрабатывает сайты под задачу: от визиток и портфолио до каталогов и многостраничных сайтов. Стоимость от 5 000 ₽.">
+  <title>Дмитрий Шпарга — веб-разработка</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ed;
+      --ink: #1c211d;
+      --muted: #545b51;
+      --rule: #cecec1;
+      --accent: #d3ec7e;
+      --width: 1160px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-block-start: 24px; }
+    body, h1, h2, p { margin: 0; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    .wrap { width: min(var(--width), calc(100% - 2 * clamp(20px, 5vw, 72px))); margin-inline: auto; }
+
+    .masthead, .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-block: 22px;
+      font-size: 15px;
+    }
+
+    .masthead { border-bottom: 1px solid var(--rule); }
+    .name { font-weight: 720; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+    nav a, .site-footer a { text-decoration-color: transparent; text-underline-offset: .25em; }
+    nav a:hover, .site-footer a:hover { text-decoration-color: currentColor; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(32px, 5vw, 76px);
+      padding-block: clamp(56px, 7vw, 104px);
+    }
+
+    h1, h2 { font-weight: 680; letter-spacing: -.06em; text-wrap: balance; }
+    h1 { font-size: clamp(44px, 6.05vw, 88px); line-height: .99; }
+    h2 { font-size: clamp(34px, 4.3vw, 61px); line-height: 1.04; }
+    .hero-copy > p { max-width: 39ch; margin-top: 26px; color: var(--muted); font-size: clamp(17px, 1.75vw, 21px); line-height: 1.55; }
+
+    .button {
+      display: inline-flex;
+      gap: 24px;
+      align-items: center;
+      min-height: 52px;
+      margin-top: 30px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .button:hover { background: #394437; }
+    .button:focus-visible { outline-color: var(--ink); }
+
+    .hero-art {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      min-width: 0;
+      aspect-ratio: 1.12;
+      border-radius: 12px;
+      background-color: var(--accent);
+      background-image: linear-gradient(#1c211d18 1px, transparent 1px), linear-gradient(90deg, #1c211d18 1px, transparent 1px);
+      background-position: center;
+      background-size: 26px 26px;
+    }
+
+    .browser-art {
+      position: relative;
+      width: 72%;
+      border: 2px solid var(--ink);
+      border-radius: 9px;
+      background: var(--paper);
+      box-shadow: 11px 11px var(--ink);
+      transform: translate(-5px, -5px) rotate(-8deg);
+    }
+
+    .browser-bar { display: flex; gap: 5px; padding: 9px; border-bottom: 2px solid var(--ink); }
+    .browser-bar span { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+    .browser-page { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12%; padding: 11% 9%; }
+    .browser-lines { display: grid; gap: clamp(4px, .7vw, 9px); }
+    .browser-lines span { height: clamp(3px, .55vw, 7px); border-radius: 10px; background: var(--ink); }
+    .browser-lines span:nth-child(2) { width: 77%; }
+    .browser-lines span:last-child { width: 46%; margin-top: 10%; background: #899e43; }
+    .browser-shape { aspect-ratio: 1; background: var(--accent); border: 2px solid var(--ink); border-radius: 50% 50% 50% 8%; }
+
+    .services {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: 32px clamp(32px, 7vw, 96px);
+      padding-block: clamp(48px, 6vw, 84px);
+      border-top: 1px solid var(--rule);
+    }
+
+    .price { margin-top: 20px; font-size: 21px; font-weight: 680; }
+    .price-note { max-width: 29ch; margin-top: 6px; color: var(--muted); line-height: 1.5; }
+    .service-list, .contact-list { margin: 0; padding: 0; }
+    .service-list > div { display: grid; grid-template-columns: minmax(8.5rem, .75fr) minmax(0, 1fr); gap: 8px 20px; padding-block: 17px; border-bottom: 1px solid var(--rule); }
+    .service-list > div:first-child { border-top: 1px solid var(--rule); }
+    dt { font-weight: 680; }
+    dd { margin: 0; line-height: 1.45; }
+    .service-list dd { color: var(--muted); }
+    .service-link { display: inline-block; margin-top: 20px; font-weight: 650; text-underline-offset: .25em; }
+
+    .cases { padding-block: clamp(48px, 6vw, 84px); border-top: 1px solid var(--rule); }
+    .cases-empty { margin-top: 24px; padding: clamp(20px, 4vw, 36px); border: 1px solid var(--rule); border-radius: 12px; }
+    .cases-empty p { max-width: 46ch; color: var(--muted); line-height: 1.55; }
+
+    .contact-section { background: var(--ink); color: var(--paper); }
+    .contact { display: grid; grid-template-columns: 1fr minmax(0, .7fr); align-items: end; gap: 28px 64px; padding-block: clamp(44px, 6vw, 76px); }
+    .contact h2 { color: var(--accent); }
+    .contact p { max-width: 42ch; margin-top: 16px; color: #d9dccf; line-height: 1.55; }
+    .contact-list > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding-block: 13px; border-bottom: 1px solid #5b6258; }
+    .contact-list dd { color: #c5cbbe; }
+    .site-footer { color: var(--muted); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .hero-copy, .hero-art { animation: hero-in 480ms ease-out both; }
+      .hero-art { animation-delay: 80ms; }
+      .button { transition: background-color 180ms ease, transform 180ms ease; }
+      .button span { transition: transform 180ms ease; }
+      nav a, .site-footer a { transition: text-decoration-color 180ms ease; }
+      .button:hover { transform: translateY(-2px); }
+      .button:hover span { transform: translate(2px, 2px); }
+      .button:active { transform: translateY(0); }
+    }
+
+    @keyframes hero-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 780px) {
+      .hero, .services, .contact { grid-template-columns: 1fr; }
+      .hero-art { aspect-ratio: 1.55; }
+      .browser-art { width: min(65%, 370px); }
+      h1 { max-width: 13ch; }
+    }
+
+    @media (max-width: 420px) {
+      .hero { padding-block: 44px; }
+      .service-list > div { grid-template-columns: 1fr; }
+      nav { gap: 8px 16px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="masthead wrap">
+    <span class="name">Дмитрий Шпарга</span>
+    <nav aria-label="Разделы сайта">
+      <a href="#services">Услуги</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <h1 id="hero-heading">Сайт для вашего дела</h1>
+        <p>Я Дмитрий, веб-разработчик. Делаю сайты, где можно показать свои работы, рассказать об услугах и дать клиентам удобный способ с вами связаться.</p>
+        <a class="button" href="#contacts">Обсудить сайт <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="browser-art">
+          <div class="browser-bar"><span></span><span></span><span></span></div>
+          <div class="browser-page">
+            <div class="browser-lines"><span></span><span></span><span></span></div>
+            <div class="browser-shape"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services wrap" id="services" aria-labelledby="services-heading">
+      <div>
+        <h2 id="services-heading">Что я делаю</h2>
+        <p class="price">От 5 000 ₽</p>
+        <p class="price-note">Цена зависит от объёма и сложности задачи.</p>
+      </div>
+      <div>
+        <dl class="service-list">
+          <div><dt>Сайт-визитка</dt><dd>О вас, ваших услугах и способах связи.</dd></div>
+          <div><dt>Лендинг</dt><dd>Страница для продукта, услуги или события.</dd></div>
+          <div><dt>Портфолио</dt><dd>Место, где можно показать работы и рассказать о них.</dd></div>
+          <div><dt>Каталог</dt><dd>Товары или услуги с отдельными страницами и описаниями.</dd></div>
+          <div><dt>Многостраничный сайт</dt><dd>Отдельные разделы для услуг, команды и другой информации о вашем деле.</dd></div>
+          <div><dt>Сайт по вашей идее</dt><dd>Расскажите, что должен уметь сайт, и я предложу, как его собрать.</dd></div>
+        </dl>
+        <a class="service-link" href="#contacts">Рассказать о задаче <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+
+    <section class="cases wrap" id="cases" aria-labelledby="cases-heading">
+      <h2 id="cases-heading">Мои кейсы</h2>
+      <div class="cases-empty">
+        <p>Здесь появятся проекты после публикации. Покажу, с какой задачей ко мне обратились и как я её решил.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacts" aria-labelledby="contacts-heading">
+      <div class="contact wrap">
+        <div>
+          <h2 id="contacts-heading">Обсудим ваш сайт?</h2>
+          <p>Расскажите, чем вы занимаетесь и что хотите показать на сайте. Я предложу формат и сориентирую по цене.</p>
+        </div>
+        <dl class="contact-list">
+          <div><dt>Telegram</dt><dd>Ссылка появится позже</dd></div>
+          <div><dt>Телефон</dt><dd>Номер появится позже</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span>Дмитрий Шпарга</span>
+    <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
