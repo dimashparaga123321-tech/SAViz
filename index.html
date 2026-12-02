@@ -7,21 +7,40 @@
   <title>Дмитрий Шпарга — веб-разработка</title>
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f5f4ed;
-      --ink: #1c211d;
-      --muted: #545b51;
-      --rule: #cecec1;
-      --accent: #d3ec7e;
+      color-scheme: dark;
+      --paper: #292929;
+      --ink: #f1f1f1;
+      --muted: #ccc;
+      --rule: #525252;
+      --accent: #646464;
+      --art-outline: #b1b1b1;
+      --grid-line: #ffffff10;
       --width: 1160px;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       color: var(--ink);
-      background: var(--paper);
+      background: radial-gradient(ellipse at 88% 26rem, #414141, transparent 55%), var(--paper);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-padding-block-start: 24px; }
     body, h1, h2, p { margin: 0; }
+    body { position: relative; isolation: isolate; }
+    body::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      inset: 0 0 auto;
+      height: clamp(36rem, 56vw, 48rem);
+      background: url("hero-grid.jpg") right center / auto 100% no-repeat;
+      mask-image:
+        linear-gradient(180deg, transparent 12%, #000 29% 78%, transparent),
+        linear-gradient(90deg, transparent 28%, #000 84%);
+      mask-composite: intersect;
+      filter: invert(1) contrast(.65);
+      opacity: .55;
+    }
+
     a { color: inherit; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
     .wrap { width: min(var(--width), calc(100% - 2 * clamp(20px, 5vw, 72px))); margin-inline: auto; }
@@ -69,7 +88,7 @@
       text-decoration: none;
     }
 
-    .button:hover { background: #394437; }
+    .button:hover { background: #d3d3d3; }
     .button:focus-visible { outline-color: var(--ink); }
 
     .hero-art {
@@ -78,31 +97,35 @@
       overflow: hidden;
       min-width: 0;
       aspect-ratio: 1.12;
+      border: 1px solid var(--rule);
       border-radius: 12px;
       background-color: var(--accent);
-      background-image: linear-gradient(#1c211d18 1px, transparent 1px), linear-gradient(90deg, #1c211d18 1px, transparent 1px);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(150deg, var(--accent) 12%, #414141);
       background-position: center;
-      background-size: 26px 26px;
+      background-size: 26px 26px, 26px 26px, cover;
     }
 
     .browser-art {
       position: relative;
       width: 72%;
-      border: 2px solid var(--ink);
+      border: 2px solid var(--art-outline);
       border-radius: 9px;
-      background: var(--paper);
-      box-shadow: 11px 11px var(--ink);
+      background: #383838;
+      box-shadow: 11px 11px #202020;
       transform: translate(-5px, -5px) rotate(-8deg);
     }
 
-    .browser-bar { display: flex; gap: 5px; padding: 9px; border-bottom: 2px solid var(--ink); }
+    .browser-bar { display: flex; gap: 5px; padding: 9px; border-bottom: 2px solid var(--art-outline); }
     .browser-bar span { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
     .browser-page { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12%; padding: 11% 9%; }
     .browser-lines { display: grid; gap: clamp(4px, .7vw, 9px); }
     .browser-lines span { height: clamp(3px, .55vw, 7px); border-radius: 10px; background: var(--ink); }
     .browser-lines span:nth-child(2) { width: 77%; }
-    .browser-lines span:last-child { width: 46%; margin-top: 10%; background: #899e43; }
-    .browser-shape { aspect-ratio: 1; background: var(--accent); border: 2px solid var(--ink); border-radius: 50% 50% 50% 8%; }
+    .browser-lines span:last-child { width: 46%; margin-top: 10%; background: #a6a6a6; }
+    .browser-shape { aspect-ratio: 1; background: var(--accent); border: 2px solid var(--art-outline); border-radius: 50% 50% 50% 8%; }
 
     .services {
       display: grid;
@@ -126,12 +149,11 @@
     .cases-empty { margin-top: 24px; padding: clamp(20px, 4vw, 36px); border: 1px solid var(--rule); border-radius: 12px; }
     .cases-empty p { max-width: 46ch; color: var(--muted); line-height: 1.55; }
 
-    .contact-section { background: var(--ink); color: var(--paper); }
+    .contact-section { background: #323232; }
     .contact { display: grid; grid-template-columns: 1fr minmax(0, .7fr); align-items: end; gap: 28px 64px; padding-block: clamp(44px, 6vw, 76px); }
-    .contact h2 { color: var(--accent); }
-    .contact p { max-width: 42ch; margin-top: 16px; color: #d9dccf; line-height: 1.55; }
-    .contact-list > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding-block: 13px; border-bottom: 1px solid #5b6258; }
-    .contact-list dd { color: #c5cbbe; }
+    .contact p { max-width: 42ch; margin-top: 16px; color: var(--muted); line-height: 1.55; }
+    .contact-list > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding-block: 13px; border-bottom: 1px solid var(--rule); }
+    .contact-list dd { color: var(--muted); }
     .site-footer { color: var(--muted); }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -152,6 +174,13 @@
     }
 
     @media (max-width: 780px) {
+      body::before {
+        inset-block-start: 15rem;
+        height: 34rem;
+        background-position: right bottom;
+        background-size: auto 82%;
+      }
+
       .hero, .services, .contact { grid-template-columns: 1fr; }
       .hero-art { aspect-ratio: 1.55; }
       .browser-art { width: min(65%, 370px); }
@@ -178,9 +207,9 @@
   <main>
     <section class="hero wrap" aria-labelledby="hero-heading">
       <div class="hero-copy">
-        <h1 id="hero-heading">Сайт для вашего дела</h1>
-        <p>Я Дмитрий, веб-разработчик. Делаю сайты, где можно показать свои работы, рассказать об услугах и дать клиентам удобный способ с вами связаться.</p>
-        <a class="button" href="#contacts">Обсудить сайт <span aria-hidden="true">↘</span></a>
+        <h1 id="hero-heading">Разработка сайтов</h1>
+        <p>Делаю визитки, лендинги, портфолио и каталоги для бизнеса и частных проектов.</p>
+        <a class="button" href="#contacts">Обсудить проект <span aria-hidden="true">↘</span></a>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="browser-art">
