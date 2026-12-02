@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Дмитрий Шпарга разрабатывает сайты под задачу: от визиток и портфолио до каталогов и многостраничных сайтов. Стоимость от 5 000 ₽.">
   <title>Дмитрий Шпарга — веб-разработка</title>
   <style>
@@ -16,13 +16,14 @@
       --art-outline: #b1b1b1;
       --grid-line: #ffffff10;
       --width: 1160px;
+      --gutter: max(clamp(16px, 5vw, 72px), env(safe-area-inset-left), env(safe-area-inset-right));
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       color: var(--ink);
       background: radial-gradient(ellipse at 88% 26rem, #414141, transparent 55%), var(--paper);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-block-start: 24px; }
+    html { scroll-padding-block-start: max(16px, env(safe-area-inset-top)); }
     body, h1, h2, p { margin: 0; }
     body { position: relative; isolation: isolate; }
     body::before {
@@ -43,7 +44,7 @@
 
     a { color: inherit; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-    .wrap { width: min(var(--width), calc(100% - 2 * clamp(20px, 5vw, 72px))); margin-inline: auto; }
+    .wrap { width: min(var(--width), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
 
     .masthead, .site-footer {
       display: flex;
@@ -55,7 +56,7 @@
       font-size: 15px;
     }
 
-    .masthead { border-bottom: 1px solid var(--rule); }
+    .masthead { padding-block-start: max(22px, env(safe-area-inset-top)); border-bottom: 1px solid var(--rule); }
     .name { font-weight: 720; }
     nav { display: flex; flex-wrap: wrap; gap: 8px 26px; }
     nav a, .site-footer a { text-decoration-color: transparent; text-underline-offset: .25em; }
@@ -154,7 +155,8 @@
     .contact p { max-width: 42ch; margin-top: 16px; color: var(--muted); line-height: 1.55; }
     .contact-list > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding-block: 13px; border-bottom: 1px solid var(--rule); }
     .contact-list dd { color: var(--muted); }
-    .site-footer { color: var(--muted); }
+    .contact-list a { color: var(--ink); text-underline-offset: .2em; }
+    .site-footer { padding-block-end: max(22px, env(safe-area-inset-bottom)); color: var(--muted); }
 
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
@@ -163,9 +165,17 @@
       .button { transition: background-color 180ms ease, transform 180ms ease; }
       .button span { transition: transform 180ms ease; }
       nav a, .site-footer a { transition: text-decoration-color 180ms ease; }
+      .button:active { transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
       .button:hover { transform: translateY(-2px); }
       .button:hover span { transform: translate(2px, 2px); }
-      .button:active { transform: translateY(0); }
+    }
+
+    @media (max-width: 540px), (pointer: coarse) {
+      nav a, .service-link, .site-footer a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
+      nav a { justify-content: center; min-width: 44px; }
     }
 
     @keyframes hero-in {
@@ -187,10 +197,40 @@
       h1 { max-width: 13ch; }
     }
 
-    @media (max-width: 420px) {
-      .hero { padding-block: 44px; }
-      .service-list > div { grid-template-columns: 1fr; }
-      nav { gap: 8px 16px; }
+    @media (max-width: 540px) {
+      body::before { content: none; }
+
+      .masthead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: max(16px, env(safe-area-inset-top)) 5px; }
+      nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+      nav a { text-decoration-color: #ffffff66; text-decoration-thickness: 1px; }
+      nav a:hover, nav a:active { text-decoration-color: currentColor; }
+      nav a:focus-visible { outline-offset: -2px; }
+
+      .hero { gap: 24px; padding-block: 34px 36px; }
+      h1 { max-width: none; font-size: clamp(36px, 10vw, 54px); line-height: 1.04; }
+      h2 { font-size: clamp(30px, 8vw, 42px); line-height: 1.09; }
+      .hero-copy > p { margin-top: 14px; }
+      .button { display: flex; justify-content: space-between; width: 100%; margin-top: 20px; }
+      .hero-art { aspect-ratio: 1.7; }
+      .browser-art { width: 60%; }
+
+      .services, .cases, .contact { padding-block: 36px; }
+      .services, .contact { gap: 22px; }
+      .price { margin-top: 12px; }
+      .price-note { max-width: none; }
+      .service-list > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 14px; }
+      .service-link { margin-top: 10px; }
+      .cases-empty { margin-top: 16px; padding: 16px; }
+      .contact p { margin-top: 12px; }
+      .contact-list > div { gap: 4px 12px; }
+      .contact-list dd { overflow-wrap: anywhere; }
+      .site-footer { padding-block: 6px max(6px, env(safe-area-inset-bottom)); }
+    }
+
+    @media (max-width: 960px) and (max-height: 480px) and (orientation: landscape) {
+      .masthead { padding-block: max(8px, env(safe-area-inset-top)) 8px; }
+      .hero { padding-block: 32px; }
+      h1 { font-size: clamp(36px, 5vw, 48px); }
     }
   </style>
 </head>
@@ -255,8 +295,8 @@
           <p>Расскажите, чем вы занимаетесь и что хотите показать на сайте. Я предложу формат и сориентирую по цене.</p>
         </div>
         <dl class="contact-list">
-          <div><dt>Telegram</dt><dd>Ссылка появится позже</dd></div>
-          <div><dt>Телефон</dt><dd>Номер появится позже</dd></div>
+          <div><dt>Telegram</dt><dd><a href="https://t.me/shpdmitriy">@shpdmitriy</a></dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+79111595339">+7 911 159-53-39</a></dd></div>
         </dl>
       </div>
     </section>
