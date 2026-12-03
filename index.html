@@ -1,29 +1,68 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="lilac">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Дмитрий Шпарга разрабатывает сайты под задачу: от визиток и портфолио до каталогов и многостраничных сайтов. Стоимость от 5 000 ₽.">
   <title>Дмитрий Шпарга — веб-разработка</title>
+  <script>
+    const themeStorageKey = 'saviz-theme';
+
+    try {
+      if (localStorage.getItem(themeStorageKey) === 'graphite') {
+        document.documentElement.dataset.theme = 'graphite';
+      }
+    } catch {
+      // The light theme also works when storage is unavailable.
+    }
+  </script>
   <style>
     :root {
-      color-scheme: dark;
-      --paper: #292929;
-      --ink: #f1f1f1;
-      --muted: #ccc;
-      --rule: #525252;
-      --accent: #646464;
-      --art-outline: #b1b1b1;
-      --grid-line: #ffffff10;
+      color-scheme: light;
+      --paper: #f4edf5;
+      --glow: #c6a9ca;
+      --ink: #38273a;
+      --muted: #49374e;
+      --rule: #c7b5ca;
+      --accent: #dec2e0;
+      --art-end: #b289b8;
+      --art-paper: #faf2fa;
+      --art-outline: #6b4d70;
+      --art-shadow: #6b4d70;
+      --art-detail: #86578c;
+      --grid-line: #27231d19;
+      --button-hover: #56395c;
+      --contact-panel: #ebdfed;
       --width: 1160px;
-      --gutter: max(clamp(16px, 5vw, 72px), env(safe-area-inset-left), env(safe-area-inset-right));
+      --gutter: max(clamp(16px, 5vw, 72px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       color: var(--ink);
-      background: radial-gradient(ellipse at 88% 26rem, #414141, transparent 55%), var(--paper);
+      background: radial-gradient(ellipse at 88% 26rem, var(--glow), transparent 55%), var(--paper);
+    }
+
+    :root[data-theme="graphite"] {
+      color-scheme: dark;
+      --paper: #111;
+      --ink: #fafafa;
+      --muted: #ccc;
+      --rule: #403846;
+      --accent: #623987;
+      --art-fill: linear-gradient(145deg, #171717 12%, #302139 36%, #54316b 55%, #191919 86%);
+      --art-paper: #181818;
+      --art-outline: #bda0cf;
+      --art-shadow: #090909;
+      --art-detail: #bc8ce0;
+      --grid-line: #ebccff1a;
+      --button-hover: #e4e4e4;
+      --contact-panel: #191919;
+      background:
+        radial-gradient(ellipse 30rem 19rem at 82% 17rem, #442253a8, transparent 80%),
+        radial-gradient(ellipse 29rem 12rem at 52% 37rem, #35203e99, transparent 80%),
+        var(--paper);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-block-start: max(16px, env(safe-area-inset-top)); }
+    html { scroll-padding-block-start: max(16px, env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body, h1, h2, p { margin: 0; }
     body { position: relative; isolation: isolate; }
     body::before {
@@ -33,13 +72,21 @@
       pointer-events: none;
       inset: 0 0 auto;
       height: clamp(36rem, 56vw, 48rem);
-      background: url("hero-grid.jpg") right center / auto 100% no-repeat;
+      background:
+        url("hero-grid.jpg") right center / auto 100% no-repeat,
+        linear-gradient(90deg, var(--paper), var(--glow));
+      background-blend-mode: multiply;
       mask-image:
         linear-gradient(180deg, transparent 12%, #000 29% 78%, transparent),
         linear-gradient(90deg, transparent 28%, #000 84%);
       mask-composite: intersect;
-      filter: invert(1) contrast(.65);
-      opacity: .55;
+      opacity: .46;
+    }
+
+    :root[data-theme="graphite"] body::before {
+      background-image: url("hero-grid.jpg");
+      filter: invert(1) sepia(.35) saturate(2.2) hue-rotate(222deg) contrast(.82);
+      opacity: .48;
     }
 
     a { color: inherit; }
@@ -56,11 +103,31 @@
       font-size: 15px;
     }
 
-    .masthead { padding-block-start: max(22px, env(safe-area-inset-top)); border-bottom: 1px solid var(--rule); }
+    .masthead { padding-block: max(14px, env(safe-area-inset-top)) 14px; border-bottom: 1px solid var(--rule); }
     .name { font-weight: 720; }
+    .masthead-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
     nav { display: flex; flex-wrap: wrap; gap: 8px 26px; }
     nav a, .site-footer a { text-decoration-color: transparent; text-underline-offset: .25em; }
     nav a:hover, .site-footer a:hover { text-decoration-color: currentColor; }
+
+    .theme-toggle {
+      min-inline-size: 108px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--rule);
+      border-color: color-mix(in srgb, var(--ink) 50%, var(--paper));
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover { background: color-mix(in srgb, var(--ink) 9%, var(--paper)); }
+    .theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
     .hero {
       display: grid;
@@ -89,7 +156,7 @@
       text-decoration: none;
     }
 
-    .button:hover { background: #d3d3d3; }
+    .button:hover { background: var(--button-hover); }
     .button:focus-visible { outline-color: var(--ink); }
 
     .hero-art {
@@ -104,7 +171,7 @@
       background-image:
         linear-gradient(var(--grid-line) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(150deg, var(--accent) 12%, #414141);
+        var(--art-fill, linear-gradient(150deg, var(--accent) 12%, var(--art-end)));
       background-position: center;
       background-size: 26px 26px, 26px 26px, cover;
     }
@@ -114,8 +181,8 @@
       width: 72%;
       border: 2px solid var(--art-outline);
       border-radius: 9px;
-      background: #383838;
-      box-shadow: 11px 11px #202020;
+      background: var(--art-paper);
+      box-shadow: 11px 11px var(--art-shadow);
       transform: translate(-5px, -5px) rotate(-8deg);
     }
 
@@ -125,7 +192,7 @@
     .browser-lines { display: grid; gap: clamp(4px, .7vw, 9px); }
     .browser-lines span { height: clamp(3px, .55vw, 7px); border-radius: 10px; background: var(--ink); }
     .browser-lines span:nth-child(2) { width: 77%; }
-    .browser-lines span:last-child { width: 46%; margin-top: 10%; background: #a6a6a6; }
+    .browser-lines span:last-child { width: 46%; margin-top: 10%; background: var(--art-detail); }
     .browser-shape { aspect-ratio: 1; background: var(--accent); border: 2px solid var(--art-outline); border-radius: 50% 50% 50% 8%; }
 
     .services {
@@ -150,7 +217,7 @@
     .cases-empty { margin-top: 24px; padding: clamp(20px, 4vw, 36px); border: 1px solid var(--rule); border-radius: 12px; }
     .cases-empty p { max-width: 46ch; color: var(--muted); line-height: 1.55; }
 
-    .contact-section { background: #323232; }
+    .contact-section { background: var(--contact-panel); }
     .contact { display: grid; grid-template-columns: 1fr minmax(0, .7fr); align-items: end; gap: 28px 64px; padding-block: clamp(44px, 6vw, 76px); }
     .contact p { max-width: 42ch; margin-top: 16px; color: var(--muted); line-height: 1.55; }
     .contact-list > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding-block: 13px; border-bottom: 1px solid var(--rule); }
@@ -176,6 +243,7 @@
     @media (max-width: 540px), (pointer: coarse) {
       nav a, .service-link, .site-footer a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
       nav a { justify-content: center; min-width: 44px; }
+      .theme-toggle { min-height: 44px; }
     }
 
     @keyframes hero-in {
@@ -187,8 +255,8 @@
       body::before {
         inset-block-start: 15rem;
         height: 34rem;
-        background-position: right bottom;
-        background-size: auto 82%;
+        background-position: right bottom, center;
+        background-size: auto 82%, auto;
       }
 
       .hero, .services, .contact { grid-template-columns: 1fr; }
@@ -201,8 +269,10 @@
       body::before { content: none; }
 
       .masthead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: max(16px, env(safe-area-inset-top)) 5px; }
-      nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-      nav a { text-decoration-color: #ffffff66; text-decoration-thickness: 1px; }
+      .masthead-controls { justify-content: space-between; gap: 4px 8px; }
+      nav { gap: 4px 8px; font-size: 14px; }
+      .theme-toggle { margin-inline-start: auto; padding-inline: 9px; }
+      nav a { text-decoration-color: var(--muted); text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); text-decoration-thickness: 1px; }
       nav a:hover, nav a:active { text-decoration-color: currentColor; }
       nav a:focus-visible { outline-offset: -2px; }
 
@@ -237,11 +307,14 @@
 <body id="top">
   <header class="masthead wrap">
     <span class="name">Дмитрий Шпарга</span>
-    <nav aria-label="Разделы сайта">
-      <a href="#services">Услуги</a>
-      <a href="#cases">Кейсы</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
+    <div class="masthead-controls">
+      <nav aria-label="Разделы сайта">
+        <a href="#services">Услуги</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="theme-toggle" type="button" hidden>Тёмная тема</button>
+    </div>
   </header>
 
   <main>
@@ -306,5 +379,28 @@
     <span>Дмитрий Шпарга</span>
     <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
   </footer>
+  <script>
+    const themeToggle = document.querySelector('.theme-toggle');
+    const page = document.documentElement;
+
+    function updateThemeToggle() {
+      themeToggle.textContent = page.dataset.theme === 'graphite' ? 'Светлая тема' : 'Тёмная тема';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = page.dataset.theme === 'graphite' ? 'lilac' : 'graphite';
+      page.dataset.theme = nextTheme;
+      updateThemeToggle();
+
+      try {
+        localStorage.setItem(themeStorageKey, nextTheme);
+      } catch {
+        // The current page can still switch themes without storage.
+      }
+    });
+
+    updateThemeToggle();
+    themeToggle.hidden = false;
+  </script>
 </body>
 </html>
