@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дизайн-концепт — Дмитрий Шпарага</title>
+  <style>
+    :root { font: 16px/1.5 system-ui, sans-serif; color: #f7f3ff; background: #171322; }
+    * { box-sizing: border-box; }
+    body, h1, h2, p { margin: 0; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .hero {
+      position: relative; isolation: isolate; display: grid; align-content: space-between;
+      gap: 20px; min-height: 100svh; padding: clamp(20px,5vw,76px);
+    }
+    .art { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#120f1dee 5%,#151021bb 37%,#17122514 100%); }
+    header { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .wordmark { font-weight: 720; text-transform: uppercase; letter-spacing: .14em; }
+    .back { font-size: 13px; text-underline-offset: 4px; }
+    .copy { max-width: 46rem; margin-block: auto; }
+    .label { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; }
+    h1 { font-size: clamp(2.4rem,7.2vw,7.5rem); letter-spacing: -.075em; line-height: .96; margin: .2em 0; font-weight: 660; }
+    .lead { max-width: 31rem; }
+    .cta { display: inline-block; margin-top: 20px; padding: 9px 16px; border: 1px solid currentColor; border-radius: 100px; text-decoration: none; }
+    .cta:hover { opacity: .8; }
+    .detail { padding: clamp(24px,6vw,90px); }
+    .detail h2 { font-size: clamp(1.7rem,4vw,3rem); margin: 12px 0 24px; }
+    .detail img { display: block; width: min(100%, 980px); height: auto; margin-bottom: 24px; }
+    .catalog { color: #35281e; background: #eee5d7; }
+    .catalog .hero::after { background: linear-gradient(90deg,#f3eade 9%,#f3eadee8 34%,#f3eade00 84%); }
+    .catalog h1 { font-family: Georgia,serif; font-weight: 400; }
+    .portfolio { color: #24231f; background: #ebe8de; }
+    .portfolio .hero::after { background: linear-gradient(90deg,#ede9df 8%,#ede9dfec 32%,#ede9df18 92%); }
+    .portfolio h1 { text-transform: uppercase; font-weight: 560; }
+    html[data-preview], html[data-preview] body { height: 100%; overflow: hidden; }
+    html[data-preview] .detail { display: none; }
+    @media (max-height: 460px) {
+      .hero { padding-block: 18px; gap: 12px; }
+      .lead { font-size: 13px; max-width: 25rem; }
+      .cta { margin-top: 11px; font-size: 12px; padding: 5px 12px; }
+    }
+  </style>
+  <script defer src="./project.js"></script>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <img class="art" alt="">
+      <header><span class="wordmark"></span><a class="back" href="../#cases">← Все кейсы</a></header>
+      <div class="copy">
+        <p class="label"></p>
+        <h1></h1>
+        <p class="lead"></p>
+        <a class="cta" href="#detail"></a>
+      </div>
+    </section>
+    <section class="detail" id="detail">
+      <p class="label">Дизайн-концепт</p>
+      <h2></h2>
+      <img width="1536" height="1024" loading="lazy" alt="">
+      <a class="back" href="../#cases">← К портфолио</a>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Дмитрий Шпарага — разработка сайтов. Портфолио, стоимость и контакты.">
+    <title>Дмитрий Шпарага — веб-разработка</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+    <script defer src="./motion.js"></script>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <main class="ui">
+      <section id="cases" class="list" aria-labelledby="cases-heading" tabindex="0">
+        <h2 id="cases-heading" class="section-title">Мои кейсы</h2>
+        <article class="card">
+          <div class="thumb"><iframe src="./cases/?project=landing" title="Первый экран лендинга «Высота»" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>
+          <div class="meta"><div><h3>Высота</h3><p>Лендинг · концепт</p></div><a class="button" href="./cases/?project=landing" aria-label="Перейти на сайт «Высота»">Перейти на сайт <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="card">
+          <div class="thumb"><iframe src="./cases/?project=catalog" title="Первый экран каталога «Форма»" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>
+          <div class="meta"><div><h3>Форма</h3><p>Каталог · концепт</p></div><a class="button" href="./cases/?project=catalog" aria-label="Перейти на сайт «Форма»">Перейти на сайт <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="card">
+          <div class="thumb"><iframe src="./cases/?project=portfolio" title="Первый экран портфолио «Линия»" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>
+          <div class="meta"><div><h3>Линия</h3><p>Портфолио · концепт</p></div><a class="button" href="./cases/?project=portfolio" aria-label="Перейти на сайт «Линия»">Перейти на сайт <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </section>
+
+      <aside class="about" aria-label="О разработчике">
+        <header class="brand">
+          <h1>Дмитрий Шпарага</h1>
+          <p>Веб-разработчик</p>
+        </header>
+        <section id="story" tabindex="-1">
+          <h2 class="section-title">Моя история</h2>
+          <p>Первые страницы я собрал в 12 лет. Начинал с простых макетов, а сейчас делаю сайты для бизнеса и частных проектов — от структуры до запуска.</p>
+        </section>
+        <section id="pricing" tabindex="-1">
+          <h2 class="section-title">Стоимость</h2>
+          <p class="price">от 5 000 ₽</p>
+          <p>Итоговая цена зависит от сложности, объёма работы и функций сайта. Оценю стоимость после того, как обсудим задачу.</p>
+          <a class="button" href="#contact">Обсудить стоимость <span aria-hidden="true">↘</span></a>
+        </section>
+        <section id="contact" tabindex="-1">
+          <h2 class="section-title">Связаться</h2>
+          <p>Расскажите о проекте. Обсудим, какой сайт подойдёт вашей задаче.</p>
+          <div class="contact-links">
+            <a class="button" href="https://t.me/shpdmitriy">Telegram <span aria-hidden="true">↗</span></a>
+            <a class="button" href="tel:+79111595339">Позвонить <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
