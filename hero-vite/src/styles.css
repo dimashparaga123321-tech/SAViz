@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+.hero-dialog::backdrop {
+  background: rgb(26 29 38 / 26%);
+  backdrop-filter: blur(7px);
+}
+
+.contact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  padding: 11px 12px;
+  border: 1px solid rgb(0 0 0 / 6%);
+  border-radius: 14px;
+  background: white;
+}
+
+.contact-row dt,
+.contact-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.contact-row dt { font-weight: 560; }
+.contact-row dt svg { color: #64748b; }
+.contact-row a { color: #2256ce; }
+.contact-row a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-dialog {
+    opacity: 0;
+    transform: translateY(12px) scale(.97);
+    transition: opacity 180ms ease-out, transform 180ms ease-out,
+      display 180ms allow-discrete, overlay 180ms allow-discrete;
+  }
+
+  .hero-dialog[open] {
+    opacity: 1;
+    transform: none;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .hero-dialog::backdrop {
+    opacity: 0;
+    transition: opacity 180ms ease-out, display 180ms allow-discrete, overlay 180ms allow-discrete;
+  }
+
+  .hero-dialog[open]::backdrop {
+    opacity: 1;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @starting-style {
+    .hero-dialog[open] { opacity: 0; transform: translateY(12px) scale(.97); }
+    .hero-dialog[open]::backdrop { opacity: 0; }
+  }
+
+  .hero-dialog[open] .panel-content,
+  .hero-dialog[open] .contact-row {
+    animation: panel-enter 240ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  .hero-dialog[open] .contact-row:nth-child(2) { animation-delay: 35ms; }
+  .hero-dialog[open] .contact-row:nth-child(3) { animation-delay: 70ms; }
+  .hero-trigger:active { scale: .97; }
+  .contact-row a svg { transition: transform 160ms ease-out; }
+  .contact-row a:hover svg { transform: translate(2px, -2px); }
+}
+
+@keyframes panel-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}

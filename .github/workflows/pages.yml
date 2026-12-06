@@ -28,11 +28,23 @@ jobs:
           persist-credentials: false
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build the portfolio preview
+        working-directory: hero-vite
+        run: |
+          npm ci
+          npm run build
       - name: Stage tracked site files
         run: |
           mkdir _site
-          git archive HEAD -- . ':(exclude).github' ':(exclude)README.md' | tar -xf - -C _site
+          git archive HEAD -- . ':(exclude).github' ':(exclude)README.md' ':(exclude)hero-vite' | tar -xf - -C _site
           test -f _site/index.html
+          mkdir _site/preview
+          cp -R hero-vite/dist/. _site/preview/
+          test -f _site/preview/index.html
       - name: Upload site files
         uses: actions/upload-pages-artifact@v4
         with:
