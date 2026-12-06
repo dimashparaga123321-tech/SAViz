@@ -32,7 +32,37 @@
 .contact-row a { color: #2256ce; }
 .contact-row a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+.scroll-preview-hero {
+  min-height: calc(100vh - 2rem);
+  min-height: calc(100svh - 2rem);
+}
+
+.scroll-sections {
+  padding-inline: clamp(24px, 8vw, 112px);
+  border-top: 1px solid #d5d9de;
+  background: #f8f8f7;
+  color: #101828;
+}
+
+.scroll-section {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(16px, 4vw, 48px);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-block: clamp(36px, 6vw, 80px);
+  scroll-margin-block-start: 16px;
+}
+
+.scroll-section + .scroll-section { border-top: 1px solid #d5d9de; }
+
+@media (max-width: 640px) {
+  .scroll-section { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  html:has(.scroll-preview) { scroll-behavior: smooth; }
+
   .hero-dialog {
     opacity: 0;
     transform: translateY(8px) scale(.985);
