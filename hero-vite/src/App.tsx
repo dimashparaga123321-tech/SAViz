@@ -1,206 +1,248 @@
-import { ArrowUpRight, Phone, Send, X } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
+import { Singularity } from './Singularity'
+import { Starfield } from './Backgrounds'
+import { Gesture, Pricing } from './Details'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Phone, Send } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
-const handVideo = `${import.meta.env.BASE_URL}hand-motion.mp4?v=repeat`
-const handStill = `${import.meta.env.BASE_URL}hand-still.jpg`
+const navigation = {
+  story: 'История',
+  cases: 'Кейсы',
+  pricing: 'Стоимость',
+}
+const pages = { ...navigation, contact: 'Связаться' }
+function readPage() {
+  const params = new URLSearchParams(location.search)
+  const query = params.get('page')
+  if (query === 'contact' && params.get('scene') === 'white') return 'white'
+  return query && Object.hasOwn(pages, query) ? query as keyof typeof pages : 'home'
+}
+type Page = ReturnType<typeof readPage>
+const route = (id: string) => '?page=' + id
+const exitUrl = '?page=contact&scene=white'
+const projects = [
+  ['north', 'Север'],
+  ['grain', 'Зерно'],
+  ['form', 'Форма'],
+  ['frame', 'Кадр'],
+  ['place', 'Место'],
+].map(([id, name]) => ({
+  name, image: './portfolio/assets/case-' + id + '.jpg',
+  url: './portfolio/demo/index.html?project=' + id,
+}))
 
-const navigation = [
-  { panel: 'story', label: 'История' },
-  { panel: 'cases', label: 'Кейсы' },
-  { panel: 'pricing', label: 'Стоимость' },
-  { panel: 'contact', label: 'Связаться' },
-] as const
+function Cases() {
+  const [index, setIndex] = useState(0)
+  const start = useRef<number | null>(null)
+  const count = projects.length
+  const current = projects[index]
+  function move(step: number) {
+    setIndex(i => (i + step + count) % count)
+  }
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return
+      if (e.key === 'ArrowLeft') move(-1)
+      if (e.key === 'ArrowRight') move(1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
-type Panel = typeof navigation[number]['panel']
+  return <section className="gallery" aria-label="Карусель проектов">
+    <h1 className="sr-only">Кейсы</h1>
+    <div className="track"
+      onTouchStart={e => { start.current = e.touches.length === 1 ? e.touches[0].clientX : null }}
+      onTouchCancel={() => { start.current = null }}
+      onTouchEnd={e => {
+        if (start.current === null) return
+        const dx = e.changedTouches[0].clientX - start.current
+        if (Math.abs(dx) > 36) move(dx < 0 ? 1 : -1)
+        start.current = null
+      }}>
+      {projects.map((project, i) => {
+        const half = Math.floor(count / 2)
+        const offset = (i - index + count + half) % count - half
+        return <div key={project.url} className="slide" data-offset={offset} aria-hidden={Math.abs(offset) > 1}>
+          <img src={project.image} alt="" draggable={false} />
+          {offset === 0
+            ? <a href={project.url} target="_blank" rel="noopener" aria-label={'Открыть сайт «' + project.name + '»'} />
+            : <button tabIndex={-1} aria-label={'Показать «' + project.name + '»'} onClick={() => move(offset)} />}
+        </div>
+      })}
+    </div>
+    <div className="caption">
+      <div aria-live="polite">
+        <small>Демо · {String(index + 1).padStart(2,'0')} / {String(count).padStart(2,'0')}</small>
+        <h2>{current.name}</h2>
+      </div>
+      <div className="controls">
+        <button aria-label="Предыдущий проект" onClick={() => move(-1)}><ArrowLeft /></button>
+        <button aria-label="Следующий проект" onClick={() => move(1)}><ArrowRight /></button>
+      </div>
+      <a className="pill" href={current.url} target="_blank" rel="noopener">Перейти на сайт <ArrowUpRight /></a>
+    </div>
+  </section>
+}
+
+function Content({page}: {page: Page}) {
+  switch (page) {
+    case 'cases': return <Cases />
+    case 'story': return <article>
+      <h1>Я Дмитрий Шпарага.</h1>
+      <p>В 12 лет мне стало интересно, как из нескольких строк кода получается целая страница. Я начал с простых макетов, а потом научился собирать из них работающие сайты.</p>
+      <p>Больше всего люблю начало проекта. Мы обсуждаем, что вы делаете и зачем к вам приходят люди. Из этого разговора постепенно складывается первый экран.</p>
+      <a className="pill" href={route('cases')}>Посмотреть кейсы <ArrowRight /></a>
+    </article>
+    case 'pricing': return <Pricing contact={exitUrl} />
+    case 'white':
+    case 'contact': return <article>
+      <small>Связаться</small>
+      <h1>Обсудим сайт?</h1>
+      <p>Напишите в Telegram или позвоните. Для начала хватит пары слов о вашем проекте.</p>
+      <a className="channel" href="https://t.me/shpdmitriy"><Send /> @shpdmitriy <ArrowUpRight /></a>
+      <a className="channel" href="tel:+79111595339"><Phone /> +7 911 159-53-39 <ArrowUpRight /></a>
+    </article>
+    default: return <article className="intro">
+      <a className="rate" href={route('pricing')}>Разработка от 10 000 ₽ <ArrowRight /></a>
+      <h1>Сделаю сайт, который поможет клиентам выбрать вас.</h1>
+      <p>Покажу ваши услуги и работы, чтобы клиентам было проще понять, чем вы можете помочь, и связаться с вами.</p>
+      <a className="pill" href={route('contact')}>Связаться <ArrowRight /></a>
+    </article>
+  }
+}
 
 function Logo() {
   return <img src="./saviz-current-logo.png" alt="" width="44" height="44" />
 }
 
-function Arrow() {
-  return (
-    <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none">
-      →
-    </span>
-  )
+function Motion({visible}: {visible:boolean}) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(()=>{
+    const video = ref.current!
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    function sync() {
+      if (!visible || reduced.matches || document.hidden) {
+        video.pause()
+        if (!visible && video.currentTime) video.currentTime = 0
+      } else {
+        void video.play().catch(()=>{ video.hidden = true })
+      }
+    }
+    sync()
+    document.addEventListener('visibilitychange',sync)
+    reduced.addEventListener('change',sync)
+    return ()=>{
+      document.removeEventListener('visibilitychange',sync)
+      reduced.removeEventListener('change',sync)
+    }
+  },[visible])
+  return <div className="art" hidden={!visible} aria-hidden="true">
+    <video ref={ref} poster="./rise.jpg" loop muted playsInline preload="auto"
+      onPlaying={e=>{ e.currentTarget.hidden=false }} onError={e=>{ e.currentTarget.hidden=true }}>
+      <source media="(max-aspect-ratio: 3/4)" src="./rise-phone.mp4" />
+      <source src="./rise-wide.mp4" />
+    </video>
+  </div>
 }
+export default function App() {
+  const [page,setPage] = useState<Page>(readPage)
+  const active = useRef<Animation[]>([])
+  const space = page === 'pricing' || page === 'white'
 
-type SectionLinkProps = { to: Panel; className: string; children: ReactNode }
+  useEffect(()=>{
+    const title = page === 'home' ? 'Разработка сайтов' : pages[page === 'white' ? 'contact' : page]
+    document.title = title + ' — Дмитрий Шпарага'
+  },[page])
 
-export default function App({ scrollPreview = false }: { scrollPreview?: boolean }) {
-  const [panel, setPanel] = useState<Panel>('story')
-  const dialog = useRef<HTMLDialogElement>(null)
-  const closeButton = useRef<HTMLButtonElement>(null)
-  const backgroundVideo = useRef<HTMLVideoElement>(null)
-
-  useEffect(() => {
-    const video = backgroundVideo.current
-    if (!video) return
-
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    function applyMotionPreference() {
-      video!.autoplay = !motion.matches
-      if (motion.matches) video!.pause()
-      else void video!.play().catch(() => {})
+  useEffect(()=>{
+    function restore() {
+      active.current.forEach(animation=>animation.cancel())
+      active.current=[]
+      setPage(readPage())
     }
+    window.addEventListener('popstate',restore)
+    return ()=>window.removeEventListener('popstate',restore)
+  },[])
 
-    applyMotionPreference()
-    motion.addEventListener('change', applyMotionPreference)
-    return () => motion.removeEventListener('change', applyMotionPreference)
-  }, [])
-
-  function openPanel(next: Panel) {
-    const element = dialog.current
-    if (!element) return
-
-    if (element.open) {
-      setPanel(next)
-      closeButton.current?.focus()
-    } else {
-      flushSync(() => setPanel(next))
-      element.showModal()
+  async function travel(event: React.MouseEvent<HTMLElement>) {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const link=event.target instanceof Element ? event.target.closest('a') : null
+    const href=link?.getAttribute('href')
+    if (!href || link?.target || !(href==='./' || href.startsWith('?page='))) return
+    event.preventDefault()
+    if (active.current.length) return
+    const main=event.currentTarget
+    const canvas=main.querySelector('canvas')
+    if (page!=='pricing' || href!==exitUrl || !canvas?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (link?.href!==location.href) history.pushState(null,'',href)
+      setPage(readPage())
+      window.scrollTo(0,0)
+      return
+    }
+    const animations: Animation[]=[]
+    active.current=animations
+    const x=canvas.offsetWidth*Number(canvas.style.getPropertyValue('--cx')||.73)
+    const y=canvas.offsetHeight*Number(canvas.style.getPropertyValue('--cy')||.5)
+    function animate(el:Element, frames:Keyframe[], duration:number, easing:string) {
+      const animation=el.animate(frames,{duration,easing,fill:'both'})
+      animations.push(animation)
+      return animation
+    }
+    try {
+      // Rotate the individual rows around the same point as the camera.
+      main.querySelectorAll<HTMLElement>('nav,article > *').forEach((el,i)=>{
+        const rect=el.getBoundingClientRect()
+        const bounds=main.getBoundingClientRect()
+        const origin=(x+bounds.left-rect.left)+'px '+(y+bounds.top-rect.top)+'px'
+        animate(el,[
+          {transformOrigin:origin,transform:'rotate(0) scale(1)',opacity:1},
+          {transformOrigin:origin,transform:'rotate(14deg) scale(.58)',opacity:.91,offset:.43},
+          {transformOrigin:origin,transform:'rotate(58deg) scale(.24)',opacity:.66,offset:.73},
+          {transformOrigin:origin,transform:'rotate(135deg) scale(.015)',opacity:0}
+        ],970+i*48,'cubic-bezier(.36,0,.54,1)')
+      })
+      const center = 'translate('+(main.clientWidth/2-x)+'px,'+(main.clientHeight/2-y)+'px)'
+      const zoom = center+' rotate(112deg) scale(13)'
+      const camera=animate(canvas,[
+        {transform:'none'},
+        {transform:'translate(0px,0px) rotate(12deg) scale(1.12)',offset:.46},
+        {transform:zoom}
+      ],1380,'cubic-bezier(.54,0,.93,.55)')
+      await camera.finished
+      history.pushState(null,'',exitUrl)
+      flushSync(()=>setPage('white'))
+      const exit=animate(canvas,[
+        {transform:zoom,filter:'invert(0)'},
+        {filter:'invert(1)',offset:.34},
+        {transform:'translate(0px,0px) rotate(360deg) scale(1)',filter:'invert(1)'}
+      ],1350,'cubic-bezier(.15,.55,.22,1)')
+      animate(main,[{backgroundColor:'#020202'},{backgroundColor:'#fdfdfd'}],390,'ease')
+      main.querySelectorAll('nav,article').forEach(el=>{
+        animate(el,[{opacity:0,transform:'translateY(12px)'},{opacity:0,offset:.46},{opacity:1,transform:'none'}],1300,'ease')
+      })
+      await exit.finished
+      main.querySelector('h1')?.setAttribute('tabindex','-1')
+      main.querySelector('h1')?.focus({preventScroll:true})
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name==='AbortError')) location.assign(exitUrl)
+    } finally {
+      animations.forEach(animation=>animation.cancel())
+      if(active.current===animations) active.current=[]
     }
   }
 
-  const panelTitle = navigation.find(item => item.panel === panel)?.label
-
-  function sectionLink({ to, className, children }: SectionLinkProps) {
-    if (scrollPreview) return <a href={`#${to}`} className={className}>{children}</a>
-    return <button type="button" aria-haspopup="dialog" aria-controls="hero-panel" onClick={() => openPanel(to)} className={className}>{children}</button>
-  }
-
-  function sectionContent(section: Panel) {
-    switch (section) {
-      case 'story':
-        return <div className="space-y-3 text-sm leading-relaxed text-gray-700">
-          <p>Меня зовут Дмитрий Шпарага. В 12 лет мне стало интересно, как из нескольких строк кода получается страница. Я начал с простых макетов и постепенно научился собирать их в работающие сайты.</p>
-          <p>Сейчас мне нравится брать идею, которую пока трудно объяснить, и превращать её в сайт, где всё понятно с первого экрана.</p>
-        </div>
-      case 'cases':
-        return <p className="text-sm leading-relaxed text-gray-700">
-          Готовлю первые кейсы к публикации. В них покажу, с какой задачей ко мне обратились и как я собрал сайт под неё.
-        </p>
-      case 'pricing':
-        return <div className="rounded-2xl bg-white/80 p-5 ring-1 ring-black/5">
-          <p className="text-[13px] font-medium text-gray-600">Минимальная стоимость</p>
-          <p className="mt-1 text-[2rem] leading-tight font-semibold tracking-tight">от 5 000 ₽</p>
-          <p className="mt-3 text-sm leading-relaxed text-gray-600">Итоговая цена зависит от сложности, объёма работы и функций сайта. Оценю стоимость после того, как обсудим задачу.</p>
-          {sectionLink({to: 'contact', className: 'mt-4 cursor-pointer rounded-sm text-sm font-medium text-blue-600 underline underline-offset-4 hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500', children: 'Обсудить стоимость'})}
-        </div>
-      case 'contact':
-        return <dl className="contact-list space-y-2 text-sm">
-          <div className="contact-row">
-            <dt><Send size={16} aria-hidden="true" /> Telegram</dt>
-            <dd><a href="https://t.me/shpdmitriy">@shpdmitriy <ArrowUpRight size={14} aria-hidden="true" /></a></dd>
-          </div>
-          <div className="contact-row">
-            <dt><Phone size={16} aria-hidden="true" /> Телефон</dt>
-            <dd><a href="tel:+79111595339">+7 911 159-53-39 <ArrowUpRight size={14} aria-hidden="true" /></a></dd>
-          </div>
-        </dl>
-    }
-  }
-
-  return (
-    <main className={scrollPreview ? 'scroll-preview bg-[#f0f0ee]' : 'bg-[#f0f0ee]'}>
-      <div className="relative overflow-hidden">
-      <video
-        ref={backgroundVideo}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
-        src={handVideo}
-        preload="auto"
-        loop
-        onEnded={event => {
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-          const video = event.currentTarget
-          video.currentTime = 0
-          void video.play().catch(() => {})
-        }}
-        muted
-        playsInline
-        aria-hidden="true"
-      />
-      <img
-        className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover motion-reduce:block"
-        src={handStill}
-        alt=""
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#f0f0ee_0%,#f0f0eef5_29%,#f0f0eeb8_42%,transparent_62%)] sm:bg-[radial-gradient(ellipse_at_0%_100%,#f0f0ee_0%,#f0f0eede_25%,transparent_66%)]"
-      />
-
-      <div className={`relative z-10 flex flex-col ${scrollPreview ? 'scroll-preview-hero' : 'min-h-screen'}`}>
-        <nav aria-label="Основное меню" className="flex items-center justify-center gap-2 px-3 pt-4 min-[380px]:px-4 sm:gap-3 sm:px-8 sm:pt-6">
-          <div
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full sm:h-11 sm:w-11"
-            style={{ backgroundColor: '#EDEDED' }}
-            title="Дмитрий Шпарага"
-          >
-            <Logo />
-          </div>
-          <div
-            className="flex items-center gap-2 rounded-xl px-2.5 py-2.5 min-[380px]:gap-4 min-[380px]:px-4 sm:gap-10 sm:px-8 sm:py-3"
-            style={{ backgroundColor: '#EDEDED' }}
-          >
-            {navigation.map(({ panel, label }) => <span key={panel} className="contents">
-              {sectionLink({to: panel, className: 'hero-trigger cursor-pointer rounded-sm text-[12px] font-medium whitespace-nowrap text-gray-700 transition-colors duration-200 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 sm:text-[14px]', children: label})}
-            </span>)}
-          </div>
-        </nav>
-
-        <div className="flex flex-1 items-end px-6 pb-10 sm:px-12 sm:pb-16 md:px-20 lg:px-28 lg:pb-20">
-          <div className="max-w-xs">
-            {sectionLink({to: 'pricing', className: 'group mb-3 inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-[11.5px] font-medium text-blue-600 transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500', children: <>Разработка от 5 000 ₽ <Arrow /></>})}
-            <h1 className="mb-3 text-[1.5rem] leading-[1.15] font-medium tracking-tight text-gray-900 sm:text-[1.75rem]">
-              Сделаю сайт, который поможет клиентам выбрать вас.
-            </h1>
-            <p className="mb-3 text-[13px] font-normal text-gray-600">
-              Покажу ваши услуги и работы, чтобы клиентам было проще понять, чем вы можете помочь, и связаться с вами.
-            </p>
-            {sectionLink({to: 'contact', className: 'hero-trigger group inline-flex cursor-pointer items-center gap-2 rounded-full border border-blue-400 px-5 py-2.5 text-[13px] font-medium text-blue-600 transition-all duration-200 hover:border-blue-500 hover:bg-blue-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500', children: <>Связаться <Arrow /></>})}
-          </div>
-        </div>
-
-      </div>
-      </div>
-
-      {scrollPreview ? (
-        <div className="scroll-sections">
-          {navigation.map(({ panel, label }) => (
-            <section key={panel} id={panel} aria-labelledby={`${panel}-heading`} className="scroll-section">
-              <h2 id={`${panel}-heading`} className="text-3xl font-semibold tracking-tight sm:text-4xl">{label}</h2>
-              <div>{sectionContent(panel)}</div>
-            </section>
-          ))}
-        </div>
-      ) : <dialog
-        id="hero-panel"
-        ref={dialog}
-        aria-labelledby="panel-title"
-        onClick={event => {
-          if (event.target === event.currentTarget) dialog.current?.close()
-        }}
-        className="hero-dialog m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-[28px] border border-white/80 bg-[#f8f8f7] p-0 text-gray-900 shadow-[0_24px_90px_-28px_#14172570,inset_0_1px_0_#fff]"
-      >
-        <div className="p-6 sm:p-8">
-          <header className="mb-4 flex items-center justify-between gap-4">
-            <h2 id="panel-title" className="text-2xl font-semibold tracking-tight">{panelTitle}</h2>
-            <button
-              type="button"
-              ref={closeButton}
-              aria-label="Закрыть"
-              onClick={() => dialog.current?.close()}
-              className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-gray-300 text-gray-700 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-500"
-            >
-              <X size={16} aria-hidden="true" />
-            </button>
-          </header>
-
-          <div className="panel-content" key={panel}>{sectionContent(panel)}</div>
-        </div>
-      </dialog>}
-    </main>
-  )
+  return <main className={space ? page+' space' : page} onClick={travel}>
+    {space && <Singularity outward={page==='white'} />}
+    <Motion visible={page==='home'} />
+    <nav aria-label="Основное меню">
+      <a className="logo" href="./" aria-label="На главную" title="На главную"><Logo /></a>
+      <div>{Object.entries(navigation).map(([id,label]) =>
+        <a key={id} href={route(id)} aria-current={page === id ? 'page' : undefined}>{label}</a>
+      )}</div>
+    </nav>
+    {page === 'story' && <Starfield />}
+    {page === 'contact' && <Gesture />}
+    <Content key={page} page={page} />
+  </main>
 }

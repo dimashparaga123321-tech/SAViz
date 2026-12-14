@@ -32,7 +32,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Build the hand preview
+      - name: Build SAVIZ
         working-directory: hero-vite
         run: |
           npm ci
@@ -40,7 +40,9 @@ jobs:
       - name: Stage tracked site files
         run: |
           mkdir _site
-          git archive HEAD -- . ':(exclude).github' ':(exclude)README.md' ':(exclude)hero-vite' ':(exclude)axon' | tar -xf - -C _site
+          cp -R hero-vite/dist/. _site/
+          test -s _site/rise-phone.mp4
+          test -s _site/portfolio/demo/index.html
           test -f _site/index.html
           mkdir _site/preview
           cp -R axon/. _site/preview/
@@ -48,7 +50,7 @@ jobs:
           test -f _site/preview/cases/index.html
           mkdir _site/hand
           cp -R hero-vite/dist/. _site/hand/
-          test -f _site/hand/hand-motion.mp4
+          test -s _site/hand/index.html
       - name: Upload site files
         uses: actions/upload-pages-artifact@v4
         with:

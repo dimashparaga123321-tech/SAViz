@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru" data-demo>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Демонстрационный проект | SAVIZ</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body class="demo">
+  <main>
+    <section class="demo-hero" aria-labelledby="headline">
+      <img class="demo-hero__photo" alt="" width="1440" height="960">
+      <header class="demo-wrap demo-header">
+        <a class="demo-brand" href="#top" id="top"></a>
+        <span class="demo-header__label">Демосайт</span>
+        <a href="#details">Попробовать</a>
+      </header>
+      <div class="demo-wrap demo-hero__copy">
+        <h1 id="headline"></h1>
+        <p id="intro"></p>
+        <a class="demo-button" id="demo-action" href="#details"></a>
+      </div>
+    </section>
+    <section class="demo-wrap demo-details" id="details" aria-labelledby="details-title">
+      <h2 id="details-title"></h2>
+      <p class="demo-note">Демонстрационный режим. Действия выполняются в браузере.</p>
+      <form class="demo-form" hidden>
+        <label id="option-label"><span></span><select name="option"></select></label>
+        <label id="quantity-label" hidden><span></span><input type="number" name="quantity" min="1" max="30" value="1" inputmode="numeric"></label>
+        <div class="demo-dates" hidden>
+          <label><span id="from-label">Заезд</span><input type="date" name="from"></label>
+          <label id="checkout"><span>Выезд</span><input type="date" name="to"></label>
+          <label id="meeting" hidden><span>Время</span><select name="time"><option>10:00</option><option>13:30</option><option>16:00</option></select></label>
+        </div>
+        <section class="demo-total" aria-label="Расчёт">
+          <div><small>Итого</small><output name="total"></output></div>
+          <button class="demo-button" type="submit"></button>
+        </section>
+      </form>
+      <p class="demo-result" id="result" role="status" hidden></p>
+      <div class="event-filter" hidden>
+        <label>Формат <select id="category-filter"><option>Все события</option><option>Выставки</option><option>Лекции</option></select></label>
+        <div id="events"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="demo-wrap demo-footer"><a href="../../?page=cases">К портфолио SAVIZ</a><a href="#top">Наверх</a></footer>
+</body>
+</html>
+
